@@ -121,6 +121,7 @@ The full tool table with parameters lives at
 | `.cursor-plugin/plugin.json` + `mcp.json` | Cursor plugin |
 | `.claude-plugin/plugin.json` + `.mcp.json` | Claude Code plugin |
 | `glama.json` | Glama connector metadata |
+| `llms-install.md` | Setup steps for agents that install servers themselves (Cline) |
 
 ## Support
 
