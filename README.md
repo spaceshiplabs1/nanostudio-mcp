@@ -4,15 +4,16 @@ Connect AI agents to [Nano Studio Pro](https://nanostudiopro.com), a personal
 asset search engine. Every photo and video you make or upload is
 detection-scanned, so an agent can find it again by the objects, colors,
 textures and scenes inside it instead of hunting through folders. The same
-server generates, restyles, cuts out, upscales and animates images, and builds
-sprite, sticker and icon sheets with frame coordinates.
+server generates, restyles, cuts out, upscales and animates images, builds
+sprite, sticker and icon sheets with frame coordinates, works in layers on a
+Nano Banana 3 canvas, and makes 3D models, fonts, sounds and short films.
 
 The server itself is hosted — there is nothing to build or run from this
 repository. This repo carries the install manifests and pointers.
 
 - Full documentation: https://nanostudiopro.com/docs/mcp
 - Server card: https://nanostudiopro.com/.well-known/mcp/server-card.json
-- Official registry entry: `com.nanostudiopro/studiopro` (0.9.0)
+- Official registry entry: `com.nanostudiopro/studiopro`
 - Glama connector: https://glama.ai/mcp/connectors/com.nanostudiopro/studiopro
 
 ## Remote server (recommended)
@@ -68,27 +69,45 @@ flow) and hands the approval link to the agent. Approve, retry, done.
 
 ## What the tools do
 
-35 tools. 27 search, scan, organize and keep the books; 8 generate, edit,
-cut out or animate.
+37 tools. The library comes first: find, scan, bring in and organize what you
+already have; then make and edit.
 
 - `search` — detection-aware search across everything you have made or
   imported: text, color, similar-image, browse, with item bounding boxes.
   Search before regenerating.
-- `scan_image` / `get_detections` — free detection scans: what items,
-  colors and regions are in any image.
-- `import_image` / `upload_asset` — bring existing artwork in; every
-  import is scanned and becomes searchable.
-- `sheet_options` / `plan_sheet` / `generate_sheet` / `get_sheet_atlas` —
-  sprite sheets, sticker packs, icon sets and animation cycles as one
-  image, then the frame rectangles to cut them.
-- `generate_image`, `restyle`, `expand_image`, `upscale_image` — create
-  and transform imagery (these cost credits; `get_pricing` tells you how
-  much).
-- `cutout` / `get_cutout` — background removal and layer extraction.
-- `generate_video` / `get_video` — image-to-video; quote with `dry_run`
-  first.
-- Projects, assets, favorites, tasks, credits, storage — the bookkeeping
-  around it.
+- `get_detections` (free) / `scan_image` — what items, colors and regions
+  are in any image.
+- `add_image` / `add_video` — bring existing artwork, product shots and
+  clips in; every import is scanned and becomes searchable.
+  `check_backup` tells which local videos are already kept in original
+  quality.
+- `resolve_project`, `list_projects`, `list_generations`, `list_assets`,
+  `get_asset`, `delete_asset` — projects and the library around them.
+- `list_entities` / `save_entity` — the recurring cast: characters, props,
+  places, outfits, with their reference pictures.
+- `generate_image`, `restyle`, `expand_image`, `upscale_image`, `cutout` /
+  `get_cutout` — create and edit pictures on Nano Banana 3 and four other
+  image models.
+- `canvas` — Nano Banana 3 in layers: 8K, wide and tall strips, real
+  transparency, a picture split into up to 14 layers, depth and normal
+  maps, vectors, paper toys.
+- `sheet_options` / `generate_sheet` / `get_sheet_atlas` — sprite sheets,
+  sticker packs, icon sets and animation cycles as one image, then the
+  frame rectangles to cut them.
+- `generate_video` — image-to-video on eight models, priced per second;
+  quote with `dry_run` first.
+- `storyboard` — plan, score, voice and render a short film, shared at a
+  public link.
+- `model3d` — 3D models from a picture, then rigged, animated or
+  converted.
+- `font` / `motion` — typefaces drawn by AI, and animated titles set in
+  them.
+- `sounds` — the sound library: music, effects, ambiences and voices.
+- `share` — public links to a picture, a set or a 3D model.
+- `whoami`, `get_pricing`, `list_tasks`, `get_task`, `cancel_task`,
+  `retry_task` — account, prices and background jobs.
+
+Anything that costs credits can be quoted first with `dry_run`.
 
 The full tool table with parameters lives at
 [nanostudiopro.com/docs/mcp](https://nanostudiopro.com/docs/mcp).

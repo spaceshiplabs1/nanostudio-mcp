@@ -3,7 +3,7 @@
   "name": "com.nanostudiopro/studiopro",
   "title": "Nano Studio Pro",
   "description": "Personal asset search engine: everything you make or upload is searchable by what's inside it.",
-  "version": "0.12.0",
+  "version": "0.41.1",
   "remotes": [
     {
       "type": "streamable-http",
