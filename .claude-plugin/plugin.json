@@ -1,7 +1,7 @@
 {
   "name": "nanostudio",
   "displayName": "Nano Studio Pro",
-  "version": "0.42.0",
+  "version": "0.43.0",
   "description": "Personal asset search engine for AI agents: every photo and video you make or upload is detection-scanned and searchable by what is inside it. Generate images, video and 3D models, edit in layers, build sprite sheets and short films.",
   "author": {
     "name": "Nano Studio Pro",
