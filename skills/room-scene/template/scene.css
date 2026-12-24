@@ -1,0 +1,61 @@
+/* Change the look here: the rest reads these. */
+.scene {
+  --ink: #1d1a16;
+  --paper: #fffdf9;
+  --line: #1d1a1622;
+  --accent: #8a5a2b;
+  --dim: .28;          /* how much the room darkens around the piece pointed at */
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+body { margin: 0; background: #e9e4db; }
+.scene { position: relative; font: 16px/1.45 var(--font); color: var(--ink); }
+.scene *, .scene *::before { box-sizing: border-box; }
+.scene button { font: inherit; color: inherit; cursor: pointer; }
+.scene :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* On a phone the room keeps its height and slides sideways. */
+.scene-view { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.scene-view::-webkit-scrollbar { display: none; }
+.scene-stage { position: relative; overflow: hidden; width: max(100%, calc(62svh * var(--ratio))); aspect-ratio: var(--ratio); user-select: none; }
+.scene-stage img, .scene-stage canvas { position: absolute; display: block; max-width: none; pointer-events: none; }
+.scene-full { inset: 0; width: 100%; height: 100%; }
+.scene-shadow { mix-blend-mode: multiply; }
+.scene-photo { opacity: 0; }
+.scene-dim { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.scene-light { opacity: 0; transition: opacity .18s; filter: brightness(1.08) drop-shadow(0 0 7px #fff7); }
+.scene-stage.is-on .scene-dim { opacity: var(--dim); }
+.scene-stage.is-on .scene-light { opacity: 1; }
+.scene-stage.is-on { cursor: pointer; }
+
+.scene-tag { position: absolute; z-index: 2; transform: translate(-50%, -100%); padding: 6px 12px; border-radius: 8px; background: var(--paper); box-shadow: 0 4px 18px #0003; white-space: nowrap; font-weight: 600; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.scene-tag small { margin-left: 8px; font-size: 1em; font-weight: 400; }
+.is-on .scene-tag { opacity: 1; }
+
+/* The same pieces as a list: for keyboards, screen readers and small screens. */
+.scene-list { display: flex; gap: 8px; margin: 0; padding: 14px 16px; overflow-x: auto; list-style: none; }
+.scene-list button { padding: 10px 14px; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); white-space: nowrap; }
+@media (min-width: 900px) and (hover: hover) {
+  .scene-list:not(:focus-within) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+}
+
+.scene-bag { position: absolute; z-index: 3; top: 14px; right: 14px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--paper); box-shadow: 0 2px 12px #0002; }
+.scene-bag svg { width: 20px; height: 20px; }
+.scene-bag.is-hit { animation: scene-hit .35s; }
+@keyframes scene-hit { 40% { transform: scale(1.12); } }
+
+.scene dialog { width: min(420px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: 0; border: 0; border-radius: 12px; background: var(--paper); color: inherit; box-shadow: 0 20px 60px #0005; }
+.scene dialog::backdrop { background: #0006; }
+.scene-card-picture { display: block; width: 100%; height: 260px; padding: 24px; object-fit: contain; background: #f1ece3; }
+.scene-card-body { padding: 20px; }
+.scene-card-body h2 { margin: 0 0 4px; font-size: 1.35rem; line-height: 1.2; }
+.scene-card-body p { margin: 0 0 12px; }
+.scene-price { font-size: 1.1rem; }
+.scene-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.scene-actions button, .scene-actions a { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; text-decoration: none; }
+.scene-actions .is-main { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.scene-rows { margin: 0 0 12px; padding: 0; list-style: none; }
+.scene-rows li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.scene-rows img { width: 52px; height: 52px; object-fit: contain; }
+.scene-rows span { flex: 1; }
+.scene-rows button { min-height: 44px; border: 0; background: none; text-decoration: underline; }
+.scene-fly { position: fixed; z-index: 2147483647; pointer-events: none; object-fit: contain; }

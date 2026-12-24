@@ -9,7 +9,7 @@ sprite, sticker and icon sheets with frame coordinates, works in layers on a
 Nano Banana 3 canvas, and makes 3D models, fonts, sounds and short films.
 
 The server itself is hosted — there is nothing to build or run from this
-repository. This repo carries the install manifests and pointers.
+repository. This repo carries the install manifests, pointers and skills.
 
 - Full documentation: https://nanostudiopro.com/docs/mcp
 - Server card: https://nanostudiopro.com/.well-known/mcp/server-card.json
@@ -66,6 +66,16 @@ claude mcp add --scope user nanostudio nsp mcp
 
 Signed out? Fine — the first tool call starts a browser sign-in (device
 flow) and hands the approval link to the agent. Approve, retry, done.
+
+## Skills
+
+Installed as a Claude Code plugin, this repository also brings a skill:
+
+- [`room-scene`](skills/room-scene/SKILL.md) — one photo of a furnished room
+  becomes a web page where each piece of furniture is its own layer: it comes
+  in animated, lights up under the pointer, opens its product card and flies
+  to the bag. Ask for it in your own words: "turn this room photo into an
+  interactive scene". Cutting the pieces costs credits (it quotes first).
 
 ## What the tools do
 
